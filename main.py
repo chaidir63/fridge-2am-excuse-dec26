@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ SIZE_MIN, SIZE_MAX = 1, 100
 
 def pick_output_dir(base: Path) -> Path:
     preferred = Path("/output")
-    if preferred.is_dir() and preferred.is_writeable():
+    if os.path.isdir(preferred) and os.access(str(preferred), os.W_OK):
         return preferred
     fallback = base / "output"
     fallback.mkdir(parents=True, exist_ok=True)
